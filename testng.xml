@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  Cross-browser execution
+  parallel="tests" runs the two browsers concurrently. Drop to parallel="none"
+  if you want serial execution while debugging.
+-->
+<suite name="Amana Signup Suite" parallel="tests" thread-count="2">
+
+    <listeners>
+        <listener class-name="com.amana.listeners.ExtentReportListener"/>
+    </listeners>
+
+    <test name="Signup - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.amana.tests.SignupTest"/>
+        </classes>
+    </test>
+
+    <test name="Signup - Firefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="com.amana.tests.SignupTest"/>
+        </classes>
+    </test>
+
+</suite>
